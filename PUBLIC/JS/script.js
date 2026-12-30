@@ -1,4 +1,4 @@
-const socket= io();
+const socket= io({ transports: ["websocket"] });
 const messageInput=document.getElementById("message")
 const chatMessage=document.getElementById("chatMessage")
 

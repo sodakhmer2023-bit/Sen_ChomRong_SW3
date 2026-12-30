@@ -9,15 +9,17 @@ io.on("connection", (socket)=>{
     console.log("A user connect ", socket.id)
     socket.on("chatMessage", (message)=>{
         console.log("User message", message);
-        io.emit("chatMessage");
+        io.emit("chatMessage", message);
     })
     socket.on("disconnect", ()=>{
         console.log("A user disconnect chat", socket.id)
     })
 })
 
-app.use(express.static("PUBLIC"));
+app.use(express.static("public"));
 
-server.listen(PORT,()=>{
+if (!process.env.VERCEL) server.listen(PORT,()=>{
     console.log(`Server is running with: http://localhost:${PORT}`)
 })
+
+module.exports = server;
